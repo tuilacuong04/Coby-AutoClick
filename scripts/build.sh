@@ -44,7 +44,7 @@ COMMON_FLAGS=(
 echo "==> Building CobyAutoClick.dylib (arm64, iOS 14.0+)"
 "${CC_CMD[@]}" \
   "${COMMON_FLAGS[@]}" \
-  "${EXTRA_LD_FLAGS[@]}" \
+  "${EXTRA_LD_FLAGS[@]+"${EXTRA_LD_FLAGS[@]}"}" \
   -dynamiclib \
   -install_name "@rpath/CobyAutoClick.dylib" \
   "$ROOT_DIR/dylib/CobyTouchSimulator.m" \
@@ -63,7 +63,7 @@ cp "$DIST_DIR/CobyAutoClick.dylib" "$APP_DIR/Frameworks/CobyAutoClick.dylib"
 
 "${CC_CMD[@]}" \
   "${COMMON_FLAGS[@]}" \
-  "${EXTRA_LD_FLAGS[@]}" \
+  "${EXTRA_LD_FLAGS[@]+"${EXTRA_LD_FLAGS[@]}"}" \
   -Wl,-rpath,@executable_path/Frameworks \
   "${NEEDED_DYLIB_FLAG[@]}" \
   "$ROOT_DIR/demo/main.m" \
