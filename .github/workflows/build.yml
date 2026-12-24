@@ -44,10 +44,13 @@ jobs:
             TAG="${GITHUB_REF#refs/tags/}"
           fi
           gh release delete "$TAG" --yes 2>/dev/null || true
+          cat <<'EOF' > /tmp/release_notes.md
+          Tự động build cho iOS (arm64, iOS 14.0+):
+          - **CobyAutoClick.dylib**: File dylib có thanh overlay nổi & auto-click đa điểm để inject vào app/game bằng **ESign / KSign**.
+          - **CobyAutoClickDemo.ipa**: App test đã tích hợp sẵn CobyAutoClick.dylib để ký và thử ngay trên ESign / KSign.
+          EOF
           gh release create "$TAG" \
             dist/CobyAutoClick.dylib \
             dist/CobyAutoClickDemo.ipa \
             --title "Coby AutoClick $TAG" \
-            --notes "Tự động build cho iOS (arm64, iOS 14.0+):
-- **CobyAutoClick.dylib**: File dylib có thanh overlay nổi & auto-click đa điểm để inject vào app/game bằng **ESign / KSign**.
-- **CobyAutoClickDemo.ipa**: App test đã tích hợp sẵn CobyAutoClick.dylib để ký và thử ngay trên ESign / KSign."
+            --notes-file /tmp/release_notes.md
