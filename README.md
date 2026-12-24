@@ -25,3 +25,10 @@ Bộ công cụ Auto Click có **overlay nổi kéo thả** hoạt động trên
 2. Chọn file `.ipa` của app/game bạn muốn auto-click → bấm **Ký (Signature)**.
 3. Chọn **Thêm thư viện (Add Library / Inject Dylib)** → chọn `CobyAutoClick.dylib`.
 4. Ký và cài đặt lại app/game. Khi mở lên, thanh nổi **Coby AutoClick** sẽ tự động hiện ra!
+
+## Build tự động trên Codemagic (macOS)
+Repo đã cấu hình sẵn `codemagic.yaml` (dùng runner `mac_mini_m2` + Xcode mới nhất):
+1. Đăng nhập [codemagic.io](https://codemagic.io) bằng tài khoản GitHub.
+2. Chọn **Add application** → chọn repo `tuilacuong04/Coby-AutoClick` → chọn **iOS App (via `codemagic.yaml`)**.
+3. Bấm **Start new build** (chọn workflow `ios-autoclick-build`).
+4. Sau ~1–2 phút, tải `CobyAutoClickDemo.ipa` và `CobyAutoClick.dylib` trực tiếp ở mục **Artifacts**.
