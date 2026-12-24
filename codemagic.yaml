@@ -23,5 +23,6 @@ workflows:
           chmod +x scripts/build.sh
           ./scripts/build.sh
     artifacts:
+      - dist/CobyAutoClick-Package.zip
       - dist/CobyAutoClickDemo.ipa
       - dist/CobyAutoClick.dylib

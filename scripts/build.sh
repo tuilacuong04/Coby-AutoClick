@@ -98,5 +98,8 @@ fi
 echo "==> Packaging CobyAutoClickDemo.ipa"
 (cd "$BUILD_DIR" && zip -qr "$DIST_DIR/CobyAutoClickDemo.ipa" Payload)
 
+echo "==> Packaging CobyAutoClick-Package.zip (for direct iOS Safari download)"
+(cd "$DIST_DIR" && zip -q "CobyAutoClick-Package.zip" CobyAutoClickDemo.ipa CobyAutoClick.dylib)
+
 ls -lh "$DIST_DIR"
 echo "Done! Outputs in $DIST_DIR"
